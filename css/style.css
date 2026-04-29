@@ -1,0 +1,175 @@
+/* Variáveis Estilo Cyber-Tech */
+:root {
+    --bg: #050505;
+    --surface: #111111;
+    --accent: #00ff88; /* Verde Neon */
+    --text: #e0e0e0;
+    --text-dim: #888888;
+    --font-main: 'Space Grotesk', sans-serif;
+    --font-mono: 'Fira Code', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+}
+
+/* Barra Lateral Estilizada */
+.side-nav {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    width: 60px;
+    border-right: 1px solid #222;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    background: var(--bg);
+    z-index: 100;
+}
+
+.nav-brand {
+    font-family: var(--font-mono);
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.social-links a {
+    display: block;
+    text-decoration: none;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    margin: 15px 0;
+    font-family: var(--font-mono);
+    writing-mode: vertical-rl;
+    transition: 0.3s;
+}
+
+.social-links a:hover { color: var(--accent); }
+
+/* Layout Principal */
+main {
+    margin-left: 60px;
+    padding: 0 10%;
+}
+
+.section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 0;
+}
+
+/* Hero Section */
+.badge {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-size: 0.9rem;
+    border: 1px solid var(--accent);
+    padding: 5px 12px;
+    border-radius: 50px;
+}
+
+h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1;
+    margin: 20px 0;
+    text-transform: uppercase;
+}
+
+.outline {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--text);
+}
+
+.hero-subtext {
+    max-width: 500px;
+    color: var(--text-dim);
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+}
+
+/* Botões */
+.btn-primary {
+    padding: 15px 35px;
+    background: var(--accent);
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 20px;
+}
+
+.btn-secondary {
+    color: var(--text);
+    text-decoration: underline;
+    font-family: var(--font-mono);
+}
+
+/* Grid de Projetos */
+.work-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.work-item {
+    background: var(--surface);
+    padding: 40px;
+    border-left: 4px solid #222;
+    transition: 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.work-item:hover {
+    border-left-color: var(--accent);
+    background: #161616;
+}
+
+.work-category {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-size: 0.8rem;
+}
+
+.work-item h3 {
+    font-size: 2rem;
+    margin: 10px 0;
+}
+
+/* Contato */
+.contact-box {
+    text-align: center;
+}
+
+.email-link {
+    font-size: clamp(1.5rem, 5vw, 4rem);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 700;
+    display: block;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.email-link:hover {
+    color: var(--accent);
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    main { margin-left: 0; padding: 0 5%; }
+    .side-nav { display: none; }
+    .work-grid { grid-template-columns: 1fr; }
+}
